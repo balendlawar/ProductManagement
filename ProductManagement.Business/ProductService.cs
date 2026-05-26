@@ -50,6 +50,17 @@ namespace ProductManagement.Business
             return _repositorio.ObterPorNome(nome);
         }
 
+        public void RemoverProduto(int id)
+        {
+            bool removido = _repositorio.Remover(id);
+
+            if (!removido)
+            {
+                throw new Exception("Produto não encontrado");
+
+            }
+        }
+
 
 
     }

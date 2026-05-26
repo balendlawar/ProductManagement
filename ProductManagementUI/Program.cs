@@ -18,7 +18,8 @@ namespace ProductManagementUI
                 Console.WriteLine("1 - Adicionar produto");
                 Console.WriteLine("2 - Listar produto");
                 Console.WriteLine("3 - Procurar produto");
-                Console.WriteLine("4 - Para sair");
+                Console.WriteLine("4 -  produto");
+                Console.WriteLine("0 - Para sair");
 
                 string opcao = Console.ReadLine();
                 if(opcao == "1")
@@ -63,6 +64,21 @@ namespace ProductManagementUI
                     else
                     {
                         Console.WriteLine($"{produto.Id} - {produto.Nome} - {produto.Preco}");
+                    }
+                }
+                else if (opcao == "4")
+                {
+                    Console.WriteLine("ID do produto.");
+                    int id = int.Parse(Console.ReadLine());
+
+                    try
+                    {
+                        servico.RemoverProduto(id);
+                        Console.WriteLine("Produto removido com sucesso.");
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.WriteLine("Erro: " + ex.Message);
                     }
                 }
                 else if (opcao == "0")
